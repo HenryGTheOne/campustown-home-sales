@@ -3,9 +3,9 @@
   --page: #f5f3ed;
   --surface: #fffefa;
   --ink: #253d38;
-  --muted: #62736e;
+  --muted: #596b63;
   --line: #dce2d9;
-  --accent: #b66b25;
+  --accent: #99551c;
   --wash: #eef1e9;
   --chart: #809b90;
   --secondary: #b7c9bf;
@@ -456,5 +456,51 @@ th button {
   select,
   button {
     transition: none;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  transform: translateY(-200%);
+  z-index: 1000;
+  padding: 12px 20px;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+#loading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+  background: var(--wash);
+  border-radius: 8px;
+}
+#loading::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border: 2px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: loading-spin 900ms linear infinite;
+}
+#loading.load-error::before {
+  display: none;
+}
+@keyframes loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #loading::before {
+    animation: none;
   }
 }

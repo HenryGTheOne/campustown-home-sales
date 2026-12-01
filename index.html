@@ -3,7 +3,7 @@
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><title>College town housing observatory</title
+  /><title>College Town Housing Observatory</title
   ><link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet"
@@ -12,6 +12,7 @@
   <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
   <link rel="stylesheet" href="styles.css" />
   <script src="presentation.js"></script>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header>
     <button
       id="theme-toggle"
@@ -19,7 +20,7 @@
       aria-pressed="false"
       onclick="toggleTheme()"
     >
-      Light / dark
+      Dark mode
     </button>
     <p>THE COLLEGE TOWN HOUSING OBSERVATORY</p>
     <h1>Find your place.<br />Understand the market.</h1>
@@ -29,12 +30,14 @@
       ><a href="#insights">Insights</a><a href="#methods">Data & methods</a>
     </nav>
   </header>
-  <main>
-    <p id="loading">Loading and calculating sales…</p>
+  <main id="main-content" tabindex="-1" aria-busy="true">
+    <p id="loading" role="status" aria-live="polite">
+      Loading and calculating sales…
+    </p>
     <section id="explorer">
       <h2>Explore sales</h2>
       <div id="filters"></div>
-      <p class="kpi" id="kpi"></p>
+      <p class="kpi" id="kpi" role="status" aria-live="polite"></p>
       <div id="map" class="chart"></div>
       <div id="exploreChart" class="chart"></div>
       <h3>Compare campus areas</h3>
