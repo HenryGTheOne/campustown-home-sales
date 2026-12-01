@@ -1,4 +1,4 @@
-Plotly.setPlotConfig({topojsonURL: 'assets/'});
+Plotly.setPlotConfig({ topojsonURL: "assets/" });
 const $ = (id) => document.getElementById(id),
   money = (n) =>
     n == null
@@ -417,7 +417,7 @@ function explorer() {
       ["city", "sale_price", "beds"]
         .map(
           (k) =>
-            `<th><button data-sort="${k}">${k.replace("_", " ")} <svg width="10" height="12" viewBox="0 0 10 12"><path d="M1 5L5 1L9 5M1 7L5 11L9 7" fill="none" stroke="currentColor"/></svg></button></th>`,
+            `<th scope="col" aria-sort="${k === sort ? (direction === 1 ? "ascending" : "descending") : "none"}"><button data-sort="${k}" aria-label="Sort by ${k.replace("_", " ")}">${k.replace("_", " ")} <svg class="sort-icon" aria-hidden="true" viewBox="0 0 20 20"><path class="${k === sort && direction === -1 ? "inactive" : ""}" d="m5 8 5-5 5 5"/><path class="${k === sort && direction === 1 ? "inactive" : ""}" d="m5 12 5 5 5-5"/></svg></button></th>`,
         )
         .join("") +
       "</tr></thead><tbody>" +
