@@ -159,15 +159,20 @@ Papa.parse("data/college_town_home_sales.csv", {
     cities = [...new Set(rows.map((d) => d.city))].sort();
     campuses = [...new Set(rows.map((d) => d.university))].sort();
     init();
+    $("main-content").setAttribute("aria-busy", "false");
     $("loading").remove();
   },
-  error: () =>
-    ($("loading").textContent = "Unable to load sales. Please reload."),
+  error: () => {
+    $("main-content").setAttribute("aria-busy", "false");
+    $("loading").classList.add("load-error");
+    $("loading").textContent =
+      "We could not load the sales data. Please reload the page to try again.";
+  },
 });
 function init() {
   for (let i = 1; i <= 10; i++)
     $("questions").innerHTML +=
-      `<section id="Q${i}"><h2>Q${i} · ${["Highest median city price", "Mean and median gap", "How price exclusions change ranks", "Campus price change, 2024–2025", "Days on market by campus", "Annual tax burden", "Bedroom affordability", "Fastest market within your budget", "Monthly sales", "Distance within your budget"][i - 1]}</h2><div id="Q${i}controls"></div><p id="Q${i}answer"></p><div class="chart" id="Q${i}chart"></div></section>`;
+      `<section id="Q${i}"><h2>Q${i} · ${["Highest median city price", "Mean and median gap", "How price exclusions change ranks", "Campus price change, 2024–2025", "Days on market by campus", "Annual tax burden", "Bedroom affordability", "Fastest market within your budget", "Monthly sales", "Distance within your budget"][i - 1]}</h2><div id="Q${i}controls"></div><p id="Q${i}answer" aria-live="polite"></p><div class="chart" id="Q${i}chart"></div></section>`;
   const cityStats = (r) =>
     groups(r, "city", cities, (a) => median(a.map((d) => d.sale_price)));
   answer("Q1", cityStats(valid));
@@ -417,7 +422,7 @@ function explorer() {
       ["city", "sale_price", "beds"]
         .map(
           (k) =>
-            `<th scope="col" aria-sort="${k === sort ? (direction === 1 ? "ascending" : "descending") : "none"}"><button data-sort="${k}" aria-label="Sort by ${k.replace("_", " ")}">${k.replace("_", " ")} <svg class="sort-icon" aria-hidden="true" viewBox="0 0 20 20"><path class="${k === sort && direction === -1 ? "inactive" : ""}" d="m5 8 5-5 5 5"/><path class="${k === sort && direction === 1 ? "inactive" : ""}" d="m5 12 5 5 5-5"/></svg></button></th>`,
+            `<th scope="col" aria-sort="${k === sort ? (direction === 1 ? "ascending" : "descending") : "none"}"><button data-sort="${k}" aria-label="Sort by ${k.replace("_", " ")}">${{ city: "City", sale_price: "Sale price", beds: "Bedrooms" }[k]} <svg class="sort-icon" aria-hidden="true" viewBox="0 0 20 20"><path class="${k === sort && direction === -1 ? "inactive" : ""}" d="m5 8 5-5 5 5"/><path class="${k === sort && direction === 1 ? "inactive" : ""}" d="m5 12 5 5 5-5"/></svg></button></th>`,
         )
         .join("") +
       "</tr></thead><tbody>" +
