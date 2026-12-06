@@ -193,15 +193,20 @@ button:hover {
 }
 .chart {
   width: 100%;
-  height: 580px;
+  height: auto;
+  min-height: 580px;
+  overflow: visible;
   min-width: 0;
   margin: 28px 0 36px;
 }
 #map {
-  height: 400px;
+  min-height: 400px;
+}
+#Q9chart {
+  min-height: 420px;
 }
 #Q10chart {
-  height: 320px;
+  min-height: 320px;
 }
 table {
   border-collapse: collapse;
@@ -313,14 +318,14 @@ article p,
     font-size: 14px;
   }
   .chart {
-    height: 650px;
+    min-height: 650px;
     margin: 24px 0;
   }
   #Q9chart {
-    height: 400px;
+    min-height: 400px;
   }
   #map {
-    height: 300px;
+    min-height: 300px;
   }
   td,
   th {
