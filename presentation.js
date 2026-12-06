@@ -85,6 +85,7 @@ function chartReadability(element) {
   const id = element.id;
   if (id === "map")
     return {
+      height: innerWidth <= 560 ? 300 : 400,
       "geo.coastlinecolor": getComputedStyle(document.body)
         .getPropertyValue("--line")
         .trim(),
